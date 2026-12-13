@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run unit and integration tests
+        run: npm test
+
+      - name: Validate manifest.json permissions boundary
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const manifest = JSON.parse(fs.readFileSync("manifest.json", "utf8"));
+            if (manifest.manifest_version !== 3) throw new Error("Expected MV3");
+            if (manifest.host_permissions) throw new Error("host_permissions must not be present");
+            const forbidden = new Set(["scripting", "activeTab", "<all_urls>"]);
+            for (const p of manifest.permissions || []) {
+              if (forbidden.has(p)) throw new Error("Forbidden permission: " + p);
+            }
+            console.log("Manifest validation passed:", manifest.permissions);
+          '

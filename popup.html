@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nirghum</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="" class="brand-icon">
+        <span class="brand-name">Nirghum</span>
+        <span id="status-badge" class="status-badge status-idle">Idle</span>
+      </div>
+
+      <label class="switch" title="Enable or pause Nirghum">
+        <input type="checkbox" id="toggle-enabled" aria-label="Enable Nirghum">
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <div class="status-summary" aria-live="polite">
+      <p id="status-detail" class="status-detail">Checking open tabs…</p>
+      <p id="timer-countdown" class="timer-countdown hidden"></p>
+    </div>
+
+    <div class="popup-scroll">
+      <section id="drift-banner" class="drift-banner hidden" role="alert">
+        <p id="drift-banner-text" class="drift-text">
+          Your computer slept while System Mode was active. Try Display Mode for Modern Standby laptops.
+        </p>
+        <div class="drift-actions">
+          <button id="btn-switch-display" type="button" class="btn btn-amber">Use Display Mode</button>
+          <button id="btn-dismiss-drift" type="button" class="btn btn-text">Dismiss</button>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="row-stack">
+          <div class="row-head">
+            <span class="label">Wake Mode</span>
+            <div class="segmented" role="group" aria-label="Wake Mode">
+              <button id="mode-system" type="button" class="seg-btn active" data-mode="system" aria-pressed="true">System</button>
+              <button id="mode-display" type="button" class="seg-btn" data-mode="display" aria-pressed="false">Display</button>
+            </div>
+          </div>
+          <p id="mode-hint" class="hint">Screen sleeps normally; CPU and network stay awake.</p>
+        </div>
+
+        <div class="row-stack">
+          <div class="row-head">
+            <span class="label">Scope</span>
+            <div class="segmented" role="group" aria-label="Protection Scope">
+              <button id="scope-auto" type="button" class="seg-btn active" data-scope="auto" aria-pressed="true">All Colab</button>
+              <button id="scope-pinned" type="button" class="seg-btn" data-scope="pinned" aria-pressed="false">Pinned Only</button>
+            </div>
+          </div>
+
+          <div class="tabs-block">
+            <div class="tabs-header">
+              <span class="hint">Open Colab tabs (<span id="colab-count">0</span>)</span>
+              <button id="btn-pin-current" type="button" class="btn btn-link hidden">Pin current tab</button>
+            </div>
+            <ul id="colab-tabs-list" class="tabs-list"></ul>
+          </div>
+        </div>
+
+        <div class="row-stack">
+          <div class="row-head">
+            <label for="safety-timer-select" class="label">Safety Shutoff</label>
+            <select id="safety-timer-select" class="select">
+              <option value="360">6 hours</option>
+              <option value="720">12 hours</option>
+              <option value="2">2 min (Test)</option>
+              <option value="custom">Custom…</option>
+              <option value="none">No limit</option>
+            </select>
+          </div>
+
+          <div id="custom-timer-wrap" class="custom-timer hidden">
+            <input
+              id="custom-timer-minutes"
+              type="number"
+              min="1"
+              max="1440"
+              step="1"
+              value="60"
+              class="input-number"
+              aria-label="Custom safety timer minutes"
+            >
+            <span class="hint">minutes</span>
+            <button id="btn-apply-custom-timer" type="button" class="btn btn-outline btn-xs">Apply</button>
+          </div>
+          <p id="custom-timer-error" class="field-error hidden" role="status"></p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="row-stack">
+          <div class="row-head">
+            <div class="inline-info">
+              <span class="label">Safe-Finish Cell</span>
+              <button id="btn-toggle-snippet" type="button" class="btn btn-link" aria-expanded="false">Preview</button>
+            </div>
+            <div class="btn-group">
+              <button id="btn-insert-safe-finish" type="button" class="btn btn-outline btn-xs" title="Appends the Safe-Finish cell to the end of your active Colab notebook">Insert</button>
+              <button id="btn-copy-safe-finish" type="button" class="btn btn-outline btn-xs">Copy</button>
+            </div>
+          </div>
+          <p id="insert-status" class="hint hidden" role="status"></p>
+          <pre id="snippet-preview" class="code-preview hidden"><code id="snippet-code">from google.colab import drive, runtime
+
+drive.flush_and_unmount()  # Remove this line if you didn't mount Google Drive
+runtime.unassign()         # Releases the GPU immediately</code></pre>
+        </div>
+      </section>
+
+      <details id="log-details" class="section log-details">
+        <summary class="log-summary">
+          <span class="label">Session Log (<span id="log-count">0</span>)</span>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="log-body">
+          <div class="log-toolbar">
+            <button id="btn-export-log" type="button" class="btn btn-outline btn-xs">Export JSON</button>
+            <button id="btn-clear-log" type="button" class="btn btn-text btn-xs">Clear</button>
+          </div>
+          <ul id="audit-log-list" class="audit-log-list"></ul>
+        </div>
+      </details>
+    </div>
+
+    <footer class="popup-footer">
+      <span>By <a href="https://abdullah-emon.me/" target="_blank" rel="noopener noreferrer" class="footer-link">Md. Abdullah Al Mamun Emon</a></span>
+    </footer>
+  </main>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

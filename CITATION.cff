@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use Nirghum to support long-running Google Colab experiments, please cite it using the metadata below."
+title: "Nirghum: A Minimal-Permission Chrome Extension for Keeping Google Colab Sessions Awake"
+version: "1.1.0"
+date-released: "2026-12-13"
+license: "MIT"
+keywords:
+  - google-colab
+  - chrome-extension
+  - wake-lock
+  - reproducibility
+  - academic-tools
+authors:
+  - name: "Nirghum Contributors"
