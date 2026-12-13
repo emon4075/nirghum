@@ -8,9 +8,9 @@ It lets you turn off your monitor overnight while keeping your computer awake an
 
 ## Promo Video
 
-[![Watch the Nirghum Promo Video](./assets/promo-thumb.png)](https://github.com/emon4075/nirghum/blob/main/nirghum-promo.mp4)
+https://github.com/user-attachments/assets/186b056f-3da1-408a-b958-cb2abcea5dcc
 
-> Click the preview above (or open [`nirghum-promo.mp4`](./nirghum-promo.mp4)) to watch the full 1080p walkthrough with voiceover.
+> Direct file: [`nirghum-promo.mp4`](./nirghum-promo.mp4)
 
 ---
 
