@@ -26,6 +26,36 @@ It lets you turn off your monitor overnight while keeping your computer awake an
 
 ---
 
+## User Flow
+
+```mermaid
+flowchart TD
+    A["Open Google Colab tab"] --> B{"Nirghum Enabled?"}
+    B -- "No (OFF)" --> Z["Badge: OFF | Wake lock released"]
+    B -- "Yes" --> C{"Scope"}
+    C -- "All Colab (Default)" --> D["Protect all open Colab tabs"]
+    C -- "Pinned Only" --> E{"Any pinned Colab tab?"}
+    E -- "No" --> F["Badge: Idle | Waiting for pin"]
+    E -- "Yes" --> D
+
+    D --> G["Engage Wake Lock (System Mode) + autoDiscardable: false"]
+    G --> H["Badge: ON | Log WAKE_LOCK_ON"]
+    H --> I["1-min Heartbeat Alarm"]
+
+    I --> J{"Elapsed > 3 min?"}
+    J -- "Yes (OS Slept)" --> K["Log SLEEP_DRIFT_DETECTED"]
+    K --> L["Popup Banner: Switch to Display Mode"]
+    J -- "No" --> M{"Safety Timer Expired or Tabs Closed?"}
+
+    M -- "No" --> I
+    M -- "Yes" --> N["Release Wake Lock + Restore autoDiscardable: true"]
+    N --> O["Log SAFETY_TIMER_EXPIRED / WAKE_LOCK_OFF"]
+
+    H -. "Optional at end of run" .-> P["Click Insert or Copy for Safe-Finish Cell"]
+```
+
+---
+
 ## Permissions & Threat Model
 
 Nirghum follows a strict least-privilege boundary. Its required permissions include **zero** `host_permissions`, **zero** `scripting` permissions, and **zero** `activeTab` permissions (`scripting` and `https://colab.research.google.com/*` are listed strictly under `optional_permissions` / `optional_host_permissions` and requested only if you click **Insert**).
