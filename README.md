@@ -1,8 +1,8 @@
 # Nirghum
 
-**Nirghum** (নির্ঘুম — *"sleepless"*) is a transparent, zero-data-collection Chrome Extension (Manifest V3) for academic researchers, students, and data scientists who run overnight training jobs or simulations on **Google Colab**.
+**Nirghum** (নির্ঘুম, meaning *"sleepless"*) is a Manifest V3 Chrome extension for people running overnight training jobs or simulations on **Google Colab**.
 
-It lets you turn off your monitor overnight while keeping your computer awake and your Colab tab unfrozen—without faking mouse clicks, injecting scripts into Colab, reading notebook code, or collecting any user data.
+It lets you turn off your monitor overnight while keeping your computer awake and your Colab tab unfrozen, without faking mouse clicks, injecting scripts into Colab, reading notebook code, or collecting any data.
 
 ---
 
@@ -16,15 +16,15 @@ https://github.com/user-attachments/assets/186b056f-3da1-408a-b958-cb2abcea5dcc
 
 ## Features
 
-- **System & Display Wake-Lock Modes:**
+- **System and Display wake-lock modes:**
   - **System Mode (Default):** Uses `chrome.power.requestKeepAwake("system")` so your monitor can turn off normally while your CPU and network stay awake.
   - **Display Mode (Fallback):** Uses `chrome.power.requestKeepAwake("display")` for Windows Modern Standby laptops that ignore `"system"`-only wake locks.
-- **Tab Freeze Protection:** Automatically sets `autoDiscardable: false` on protected `https://colab.research.google.com/*` tabs so Chrome's Memory Saver will not discard them, and restores `autoDiscardable: true` when paused or unpinned.
-- **Sleep-Drift Detection:** Runs a 1-minute `chrome.alarms` heartbeat. If more than 3 minutes pass between ticks, Nirghum logs `SLEEP_DRIFT_DETECTED` and alerts you in the popup to switch to **Display Mode**.
-- **Safety Shutoff Timer:** Automatically releases the wake lock after a configurable duration (default `6 hours`, `12 hours`, `2 minutes` quick test, custom minutes, or `No Limit`).
-- **Auto & Per-Tab Pinning Modes:** Protect all open Colab tabs automatically, or pin only specific training tabs so daytime reference notebooks don't keep your machine awake.
-- **Local Session Audit Log:** Bounded 100-event ring buffer stored strictly in `chrome.storage.local` with one-click JSON export (`WAKE_LOCK_ON`, `WAKE_LOCK_OFF`, `SAFETY_TIMER_EXPIRED`, `SLEEP_DRIFT_DETECTED`, `TAB_RELOADED`, `TAB_CLOSED`).
-- **Compute-Unit Stewardship Helper:** One-click **"Insert"** (optional `scripting` + `https://colab.research.google.com/*` permission requested on click) or **"Copy"** (zero-permission) to add the Safe-Finish cell at the end of your notebook:
+- **Tab freeze protection:** Sets `autoDiscardable: false` on protected `https://colab.research.google.com/*` tabs so Chrome's Memory Saver will not discard them, and restores `autoDiscardable: true` when paused or unpinned.
+- **Sleep-drift detection:** Runs a 1-minute `chrome.alarms` heartbeat. If more than 3 minutes pass between ticks, Nirghum logs `SLEEP_DRIFT_DETECTED` and prompts you in the popup to switch to **Display Mode**.
+- **Safety shutoff timer:** Releases the wake lock after a set duration (default `6 hours`, `12 hours`, `2 minutes` quick test, custom minutes, or `No limit`).
+- **Auto and per-tab pinning:** Protects all open Colab tabs, or only the training tabs you pin so daytime reference notebooks do not keep your machine awake.
+- **Local session log:** Stores up to 100 events in `chrome.storage.local` with one-click JSON export (`WAKE_LOCK_ON`, `WAKE_LOCK_OFF`, `SAFETY_TIMER_EXPIRED`, `SLEEP_DRIFT_DETECTED`, `TAB_RELOADED`, `TAB_CLOSED`).
+- **Safe-Finish cell helper:** Click **Insert** (requests optional `scripting` and `https://colab.research.google.com/*` permission on click) or **Copy** (no extra permission) to add the cleanup cell at the end of your notebook:
   ```python
   from google.colab import drive, runtime
 
@@ -66,7 +66,7 @@ flowchart TD
 
 ## Permissions & Threat Model
 
-Nirghum follows a strict least-privilege boundary. Its required permissions include **zero** `host_permissions`, **zero** `scripting` permissions, and **zero** `activeTab` permissions (`scripting` and `https://colab.research.google.com/*` are listed strictly under `optional_permissions` / `optional_host_permissions` and requested only if you click **Insert**).
+Nirghum requests only the permissions it needs. By default it has no `host_permissions`, no `scripting` permission, and no `activeTab` permission (`scripting` and `https://colab.research.google.com/*` are under `optional_permissions` and `optional_host_permissions`, and Chrome only prompts for them if you click **Insert**).
 
 | Permission | Why It Is Needed | What Nirghum Can Do | What Nirghum Explicitly CANNOT Access |
 | :--- | :--- | :--- | :--- |
@@ -76,9 +76,9 @@ Nirghum follows a strict least-privilege boundary. Its required permissions incl
 | `alarms` | Runs the 1-minute sleep-drift heartbeat and the safety shutoff timer reliably in MV3. | Wake the service worker on schedule to check timer drift and shutoff deadlines. | Cannot run arbitrary code outside the extension's own background worker. |
 
 ### What Nirghum Does NOT Do
-- **No Auto-Clicking or UI Spoofing:** Never injects JavaScript into Colab, simulates clicks, or attempts to bypass CAPTCHAs.
-- **No Bypassing Colab Server Limits:** Cannot extend Colab's ~12-hour interactive runtime cap, survive a Wi-Fi outage, or run when a laptop lid is physically closed.
-- **No Data Collection:** Zero external network requests. See [PRIVACY.md](PRIVACY.md).
+- **No auto-clicking or UI spoofing:** Nirghum does not inject JavaScript into Colab, simulate clicks, or try to bypass CAPTCHAs.
+- **No bypassing Colab server limits:** It cannot extend Colab's ~12-hour interactive runtime cap, survive a Wi-Fi outage, or run when a laptop lid is closed.
+- **No data collection:** It makes no external network requests. See [PRIVACY.md](PRIVACY.md).
 
 ---
 
@@ -97,7 +97,7 @@ Nirghum follows a strict least-privilege boundary. Its required permissions incl
 
 ## OS & Hardware Compatibility Matrix
 
-Because operating systems handle `"system"` wake locks differently (especially Windows Modern Standby), real-world results are tracked below. Want to add your machine? Submit a [Compatibility Report](.github/ISSUE_TEMPLATE/compatibility-report.md).
+Because operating systems handle `"system"` wake locks differently (especially Windows Modern Standby), test results vary by machine. If you test Nirghum on your setup, you can add a [Compatibility Report](.github/ISSUE_TEMPLATE/compatibility-report.md).
 
 | OS / Platform | Sleep Architecture | `system` Mode (Screen Off) | `display` Mode (Fallback) | Notes |
 | :--- | :--- | :--- | :--- | :--- |
@@ -126,8 +126,8 @@ npm test
 
 ## Citation
 
-If Nirghum supported your experiments, you can cite it using the metadata in [CITATION.cff](CITATION.cff).
+If you use Nirghum in your research, you can cite it with [CITATION.cff](CITATION.cff).
 
 ## License
 
-MIT License — see [LICENSE](LICENSE).
+MIT License. See [LICENSE](LICENSE).

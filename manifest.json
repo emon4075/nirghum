@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Nirghum",
   "version": "1.1.0",
-  "description": "Keeps your computer awake and Google Colab tabs unfrozen during overnight runs. Transparent, privacy-first, and ToS-safe.",
+  "description": "Keeps your computer awake and Google Colab tabs unfrozen during overnight runs without collecting data or automating Colab.",
   "permissions": [
     "power",
     "tabs",
@@ -21,7 +21,7 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Nirghum — Keep Colab Awake",
+    "default_title": "Nirghum: Keep Colab Awake",
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",

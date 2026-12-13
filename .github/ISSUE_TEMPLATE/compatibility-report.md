@@ -1,6 +1,6 @@
 ---
 name: OS & Hardware Compatibility Report
-about: Share your real-world test results for Nirghum on your operating system and hardware
+about: Report how Nirghum behaves on your OS and hardware
 title: "[Compat] OS / Device Model"
 labels: ["compatibility"]
 ---
