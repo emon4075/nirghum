@@ -6,6 +6,14 @@ It lets you turn off your monitor overnight while keeping your computer awake an
 
 ---
 
+## Promo Video
+
+[![Watch the Nirghum Promo Video](./assets/promo-thumb.png)](https://github.com/emon4075/nirghum/blob/main/nirghum-promo.mp4)
+
+> Click the preview above (or open [`nirghum-promo.mp4`](./nirghum-promo.mp4)) to watch the full 1080p walkthrough with voiceover.
+
+---
+
 ## Features
 
 - **System & Display Wake-Lock Modes:**
